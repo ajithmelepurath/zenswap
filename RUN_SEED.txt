@@ -1,0 +1,33 @@
+===============================================
+  MongoDB Seed Script Instructions
+===============================================
+
+Open PowerShell and run these commands:
+
+1. Navigate to windsurf-project folder:
+   cd c:\Users\ajith\CascadeProjects\windsurf-project
+
+2. Run the seed script:
+   node seed-mongodb.js
+
+3. You should see:
+   ✓ Connected to MongoDB Atlas
+   ✓ Demo user created
+   ✓ Added 8 sample listings
+   ✅ Seed complete!
+
+4. Then restart your server:
+   $env:PORT=3006; npm start
+
+5. Test login in mobile app:
+   Email: demo@example.com
+   Password: demo123
+
+===============================================
+
+If you get connection error:
+- Check your MongoDB Atlas cluster is running
+- Verify the connection string in .env file
+- Make sure IP whitelist includes 0.0.0.0/0
+
+===============================================

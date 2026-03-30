@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZenSwap • Professional Marketplace & Donation</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="marketplace">
+  
+  <header class="top-header">
+    <div class="header-content">
+      <div class="logo" onclick="window.location.reload()">ZenSwap</div>
+      <div class="search-bar">
+        <input id="main-search" type="search" placeholder="Search for items, donations..." />
+      </div>
+      <div id="user-slot" class="header-right">
+        <!-- User menu injected here -->
+      </div>
+    </div>
+  </header>
+
+  <div class="category-bar">
+    <div class="category-chips">
+      <button class="chip active" data-category="all">✨ All</button>
+      <button class="chip" data-category="Electronics">📱 Electronics</button>
+      <button class="chip" data-category="Furniture">🛋️ Furniture</button>
+      <button class="chip" data-category="Fashion">👕 Fashion</button>
+      <button class="chip" data-category="Sports">⚽ Sports</button>
+      <button class="chip" data-category="Gaming">🎮 Gaming</button>
+      <button class="chip" data-category="Photography">📷 Photo</button>
+      <button class="chip" data-category="Other">📦 Other</button>
+    </div>
+  </div>
+
+  <main class="feed-container">
+    <div id="listings" class="listings-feed">
+      <!-- Listings cards injected here -->
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-type="all">
+      <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+      <span class="nav-label">Explore</span>
+    </button>
+    <button class="nav-item" data-type="donate">
+      <span class="nav-icon" style="color: var(--donate)"><i class="fa-solid fa-heart"></i></span>
+      <span class="nav-label">Donate</span>
+    </button>
+    <div class="create-btn-container">
+      <button class="create-btn" id="create-btn">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+    <button class="nav-item" data-type="sell">
+      <span class="nav-icon"><i class="fa-solid fa-tag"></i></span>
+      <span class="nav-label">Market</span>
+    </button>
+    <button class="nav-item" id="filter-btn">
+      <span class="nav-icon"><i class="fa-solid fa-sliders"></i></span>
+      <span class="nav-label">Filters</span>
+    </button>
+  </nav>
+
+  <!-- Create Modal -->
+  <div id="create-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>What's on your mind?</h2>
+        <button class="close-modal" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="listing-tabs">
+          <button class="tab-btn active" data-tab="sell">🏷️ Sell</button>
+          <button class="tab-btn" data-tab="buy">🛒 Buy</button>
+          <button class="tab-btn" data-tab="exchange">🔄 Swap</button>
+          <button class="tab-btn" data-tab="rent">📅 Rent</button>
+          <button class="tab-btn" data-tab="donate">❤️ Donate</button>
+        </div>
+
+        <!-- Form templates -->
+        <form id="create-form" class="stack">
+          <div class="form-grid">
+            <div class="input-group col-span-2">
+              <label>Title</label>
+              <input name="title" placeholder="What are you listing?" required />
+            </div>
+            <div id="price-group" class="input-group">
+              <label>Price</label>
+              <input name="price" type="number" placeholder="0.00" />
+            </div>
+            <div id="currency-group" class="input-group">
+              <label>Currency</label>
+              <select name="currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Category</label>
+              <select name="category" required>
+                <option value="Electronics">Electronics</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Sports">Sports</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Photography">Photography</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Condition</label>
+              <select name="condition">
+                <option value="new">New</option>
+                <option value="like new">Like New</option>
+                <option value="excellent">Excellent</option>
+                <option value="good">Good</option>
+                <option value="fair">Fair</option>
+              </select>
+            </div>
+            <div class="input-group col-span-2">
+              <label>Location</label>
+              <input name="location" placeholder="City, Station, or Landmark" required />
+            </div>
+            <div id="exchange-group" class="input-group col-span-2 hidden">
+              <label>What do you want in exchange?</label>
+              <input name="exchangeDesired" placeholder="e.g. iPhone 12 or similar" />
+            </div>
+            <div class="input-group col-span-2">
+              <label>Description</label>
+              <textarea name="description" rows="4" placeholder="Tell us more about it..." required></textarea>
+            </div>
+          </div>
+
+          <div class="image-upload-section">
+            <label>Photos (Up to 6)</label>
+            <input type="file" id="file-input" accept="image/*" multiple style="display: none" />
+            <button type="button" class="btn btn-ghost" onclick="document.getElementById('file-input').click()">
+              <i class="fa-solid fa-camera"></i> Select Photos
+            </button>
+            <div id="preview-container" class="image-preview"></div>
+          </div>
+
+          <button type="submit" class="btn">Publish Listing</button>
+          <p id="form-status" class="small muted text-center" style="margin-top: 12px;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="detail-title">Listing Details</h2>
+        <button class="close-modal" id="detail-close">&times;</button>
+      </div>
+      <div class="modal-body" id="detail-content">
+        <!-- Content injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>

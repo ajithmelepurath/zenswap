@@ -1,0 +1,103 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "$2a$10$UAPaIAAJWSvW9NaxFQjTF.gGm9QBfYCMxYLEces.HcwFZQnEdgsG2",
+      "createdAt": "2026-01-01T15:30:44.062Z"
+    }
+  ],
+  "listings": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "Sony WH-1000XM4 Headphones",
+      "description": "Industry-leading noise canceling with Dual Noise Sensor technology. Up to 30-hour battery life with quick charging.",
+      "price": 278,
+      "category": "Electronics",
+      "condition": "Used - Like New",
+      "location": "San Francisco, CA",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.063Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "title": "Mid-Century Modern Sofa",
+      "description": "A beautiful and comfortable sofa that adds a touch of class to any living room. Barely used.",
+      "price": 850,
+      "category": "Furniture",
+      "condition": "Used - Good",
+      "location": "Los Angeles, CA",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.063Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "title": "Vintage Leather Jacket",
+      "description": "Classic brown leather jacket, perfect condition. A timeless piece for any wardrobe.",
+      "price": 150,
+      "category": "Fashion",
+      "condition": "Used - Excellent",
+      "location": "New York, NY",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.063Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "title": "Specialized Road Bike",
+      "description": "Lightweight and fast road bike, suitable for racing or long-distance rides. Carbon fiber frame.",
+      "price": 1200,
+      "category": "Sports",
+      "condition": "Used - Good",
+      "location": "Denver, CO",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.063Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "title": "Nintendo Switch (OLED Model)",
+      "description": "Play at home on the TV or on-the-go with a vibrant 7-inch OLED screen. Comes with all original accessories.",
+      "price": 320,
+      "category": "Gaming",
+      "condition": "Used - Like New",
+      "location": "Austin, TX",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.063Z"
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "title": "Canon EOS R6 Camera Body",
+      "description": "Full-frame mirrorless camera with 20MP sensor, 4K video, and amazing autofocus. Perfect for professionals and enthusiasts.",
+      "price": 2000,
+      "category": "Photography",
+      "condition": "Used - Excellent",
+      "location": "Miami, FL",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.063Z"
+    },
+    {
+      "id": 7,
+      "userId": 1,
+      "title": "Antique World Map (1880)",
+      "description": "A rare and beautiful world map from the 19th century. A great decorative piece for a study or office.",
+      "price": 450,
+      "category": "Other",
+      "condition": "Used - Fair",
+      "location": "Chicago, IL",
+      "status": "active",
+      "createdAt": "2026-01-01T15:30:44.064Z"
+    }
+  ],
+  "offers": [],
+  "counters": {
+    "users": 2,
+    "listings": 8,
+    "offers": 1
+  }
+}

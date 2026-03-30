@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Account • ZenSwap</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <main class="auth-split">
+    <section class="auth-hero">
+      <div class="auth-hero-inner">
+        <div class="logo" style="margin-bottom: 32px">ZenSwap</div>
+        <h1 style="font-size: 48px; margin-bottom: 24px">Join the next generation of sharing</h1>
+        <p class="muted" style="font-size: 18px">Connect with a professional community to sell, buy, exchange, and
+          donate items efficiently.</p>
+
+        <div style="display: flex; gap: 40px; margin-top: 60px; justify-content: center">
+          <div style="text-align: center">
+            <div style="font-size: 32px; font-weight: 800; color: var(--primary)">10k+</div>
+            <div class="small muted">Active Users</div>
+          </div>
+          <div style="text-align: center">
+            <div style="font-size: 32px; font-weight: 800; color: var(--secondary)">5k+</div>
+            <div class="small muted">Donations Made</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-form">
+      <div class="auth-form-inner">
+        <h2 style="margin-bottom: 8px">Create Account</h2>
+        <p class="muted" style="margin-bottom: 32px">Select your role to get started.</p>
+
+        <form id="signup-form" class="stack">
+          <div class="role-selector">
+            <label class="role-option">
+              <input type="radio" name="role" value="user" checked>
+              <div class="role-card">
+                <i class="fa-solid fa-user"></i>
+                <span>Regular User</span>
+              </div>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="donor">
+              <div class="role-card">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>Association</span>
+              </div>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="receiver">
+              <div class="role-card">
+                <i class="fa-solid fa-building-ngo"></i>
+                <span>Receiver</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label id="name-label">Full Name</label>
+            <input name="name" id="name-input" placeholder="Full name" required />
+          </div>
+
+          <div id="extended-fields" class="hidden">
+            <div class="input-group">
+              <label>Organization Address</label>
+              <input name="address" placeholder="123 Charity St, City" />
+            </div>
+            <div class="input-group">
+              <label>Contact Phone</label>
+              <input name="phone" type="tel" placeholder="+1..." />
+            </div>
+            <div class="input-group">
+              <label>Organization Description</label>
+              <textarea name="bio" rows="2" placeholder="Briefly describe your mission..."></textarea>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input name="email" type="email" placeholder="email@example.com" required />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input name="password" type="password" placeholder="••••••••" required />
+          </div>
+
+          <button class="btn" type="submit">Create Account</button>
+
+          <div style="margin-top: 24px; text-align: center" class="small">
+            <span class="muted">Already have an account?</span>
+            <a href="/login.html" style="color: var(--primary); text-decoration: none; font-weight: 600">Sign In</a>
+          </div>
+
+          <p id="status" class="small text-center" style="margin-top: 16px; min-height: 20px"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('signup-form');
+    const statusEl = document.getElementById('status');
+    const roleRadios = document.querySelectorAll('input[name="role"]');
+    const extendedFields = document.getElementById('extended-fields');
+    const nameLabel = document.getElementById('name-label');
+    const nameInput = document.getElementById('name-input');
+
+    roleRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'user') {
+          extendedFields.classList.add('hidden');
+          nameLabel.textContent = 'Full Name';
+          nameInput.placeholder = 'Full name';
+        } else {
+          extendedFields.classList.remove('hidden');
+          nameLabel.textContent = radio.value === 'donor' ? 'Association Name' : 'Charity Name';
+          nameInput.placeholder = 'Enter organization name';
+        }
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Creating account...';
+      statusEl.className = 'small text-center muted';
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.message || 'Registration failed');
+
+        statusEl.textContent = 'Success! Redirecting...';
+        statusEl.style.color = 'var(--secondary)';
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1500);
+      } catch (err) {
+        statusEl.textContent = err.message;
+        statusEl.style.color = '#f43f5e';
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign In • ZenSwap</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <main class="auth-split">
+    <section class="auth-hero">
+      <div class="auth-hero-inner">
+        <div class="logo" style="margin-bottom: 32px">ZenSwap</div>
+        <h1 style="font-size: 48px; margin-bottom: 24px">Welcome back to the community</h1>
+        <p class="muted" style="font-size: 18px">The most professional way to buy, sell, and support each other through
+          donations.</p>
+      </div>
+    </section>
+
+    <section class="auth-form">
+      <div class="auth-form-inner">
+        <h2 style="margin-bottom: 8px">Sign In</h2>
+        <p class="muted" style="margin-bottom: 32px">Access your professional dashboard.</p>
+
+        <form id="login-form" class="stack">
+          <div class="input-group">
+            <label>Email Address</label>
+            <input name="email" type="email" placeholder="email@example.com" required />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input name="password" type="password" placeholder="••••••••" required />
+          </div>
+
+          <button class="btn" type="submit">Sign In</button>
+
+          <div style="margin-top: 24px; text-align: center" class="small">
+            <span class="muted">New to ZenSwap?</span>
+            <a href="/signup.html" style="color: var(--primary); text-decoration: none; font-weight: 600">Create
+              Account</a>
+          </div>
+
+          <p id="status" class="small text-center" style="margin-top: 16px; min-height: 20px"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusEl.textContent = 'Signing in...';
+      statusEl.className = 'small text-center muted';
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.message || 'Login failed');
+
+        statusEl.textContent = 'Welcome back!';
+        statusEl.style.color = 'var(--secondary)';
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1000);
+      } catch (err) {
+        statusEl.textContent = err.message;
+        statusEl.style.color = '#f43f5e';
+      }
+    });
+  </script>
+</body>
+
+</html>

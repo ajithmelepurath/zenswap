@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenPay | Secure Payment Gateway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .payment-container {
+            background: var(--card);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .order-info {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            background: #f1f5f9;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .item-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .payment-methods {
+            padding: 24px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .method-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+        }
+
+        .upi-details,
+        .phone-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px dashed var(--border);
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .qr-section {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: #eee;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .qr-image {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+
+        .footer {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .confirm-btn:active {
+            transform: scale(0.98);
+        }
+
+        .secure-footer {
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .quick-pay-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: #000;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.2s;
+        }
+
+        .quick-pay-btn:hover {
+            background: #222;
+        }
+
+        .gpay-logo {
+            height: 18px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: .5em;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: .5em;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p style="margin-top: 15px; color: var(--text-muted)">Initializing Secure Session...</p>
+    </div>
+
+    <div class="payment-container" id="main-content" style="display: none;">
+        <div class="header">
+            <h1>ZenPay</h1>
+            <p>Secure Marketplace Payments</p>
+        </div>
+
+        <div class="order-info">
+            <div class="item-row">
+                <span class="item-name" id="listing-title">Product Name</span>
+                <span class="item-price" id="listing-price">₹0</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted)">Order ID: <span id="order-id">#AZ-99238</span></p>
+        </div>
+
+        <div class="payment-methods">
+            <div id="quick-pay-section" style="display: none;">
+                <button class="quick-pay-btn" onclick="openUPIApp()"
+                    style="background: #000; border-radius: 12px; padding: 15px; margin-bottom: 25px;">
+                    <span style="color: white; font-weight: 600;">Pay with </span>
+                    <img src="https://www.gstatic.com/images/branding/googlelogo/2x/googlelogo_light_color_92x30dp.png"
+                        alt="Google" style="height: 16px; margin: 0 4px -3px 4px;">
+                    <span style="color: white; font-weight: 600;">Pay</span>
+                </button>
+                <div class="divider">OR USE DETAILS BELOW</div>
+            </div>
+
+            <div id="upi-section" style="display: none;">
+                <p class="section-title">Pay via UPI</p>
+                <div class="method-card">
+                    <div class="upi-details">
+                        <div class="detail-row">
+                            <span style="font-family: monospace; font-weight: 600;" id="upi-id">seller@upi</span>
+                            <button class="copy-btn" onclick="copyText('upi-id')">Copy ID</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="qr-section" style="display: none;">
+                <p class="section-title">Scan QR Code</p>
+                <div class="qr-section">
+                    <div class="qr-placeholder">
+                        <img src="" alt="Payment QR" id="qr-image" class="qr-image">
+                    </div>
+                    <p style="font-size: 11px; color: var(--text-muted); margin-top: 10px;">Scan with any UPI app (GPay,
+                        PhonePe, Paytm)</p>
+                </div>
+            </div>
+
+            <div id="mobile-section" style="display: none;">
+                <p class="section-title">Pay via Mobile Number</p>
+                <div class="method-card">
+                    <div class="phone-details">
+                        <div class="detail-row">
+                            <span style="font-weight: 700; letter-spacing: 1px;" id="mobile-number">+91 99999
+                                99999</span>
+                            <button class="copy-btn" onclick="copyText('mobile-number')">Copy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="confirm-btn" onclick="confirmPayment()">I Have Paid</button>
+            <div class="secure-footer">
+                <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                        clip-rule="evenodd"></path>
+                </svg>
+                Secure 256-bit SSL encrypted connection
+            </div>
+        </div>
+    </div>
+
+    <script src="zenpay.js"></script>
+</body>
+
+</html>
